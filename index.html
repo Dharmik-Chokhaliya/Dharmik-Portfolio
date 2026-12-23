@@ -1,250 +1,602 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dharmik Chokhaliya | Portfolio</title>
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="shortcut icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dharmik Chokhaliya | Full-Stack Developer</title>
+  <meta name="description" content="Dharmik Chokhaliya is a full-stack developer from Gujarat, India, building web products with React, TypeScript, Supabase and Three.js. Currently at Digiteq Solution.">
+  <meta name="theme-color" content="#08080a">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://dharmikprojects.me/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dharmik Chokhaliya | Full-Stack Developer">
+  <meta property="og:description" content="Full-stack developer building web products, real-time tools and 3D experiences. Currently at Digiteq Solution.">
+  <meta property="og:url" content="https://dharmikprojects.me/">
+  <meta property="og:image" content="https://dharmikprojects.me/assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dharmik Chokhaliya | Full-Stack Developer">
+  <meta name="twitter:description" content="Full-stack developer building web products, real-time tools and 3D experiences.">
+  <meta name="twitter:image" content="https://dharmikprojects.me/assets/img/og-cover.jpg">
+  <meta name="twitter:image:alt" content="Dharmik Chokhaliya, full-stack developer.">
+
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="shortcut icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="portfolio.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dharmik Chokhaliya",
+    "url": "https://dharmikprojects.me/",
+    "email": "mailto:Dharmikchokhaliya2@gmail.com",
+    "jobTitle": "Junior Software Developer",
+    "worksFor": { "@type": "Organization", "name": "Digiteq Solution" },
+    "alumniOf": { "@type": "EducationalOrganization", "name": "P P Savani University" },
+    "knowsAbout": ["Full-stack development", "React", "TypeScript", "Supabase", "Three.js", "Marketing"],
+    "sameAs": [
+      "https://github.com/Dharmik-Chokhaliya",
+      "https://linkedin.com/in/dharmik-chokhaliya",
+      "https://instagram.com/dharmik_chokhaliya"
+    ]
+  }
+  </script>
 </head>
 <body>
-    <video class="background-video" autoplay muted loop>
-        <source src="background.mp4" type="video/mp4">
-    </video>
-    <header>
-        <nav class="navbar">
-            <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Let's Talk</a>
-            </div>
-        </nav>
-    </header>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Hero/About Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <p class="greeting">👋 Nice to meet you!</p>
-            <h1 class="hero-title">I'm <span>Dharmik</span>, a Full-Stack Developer crafting seamless <span class="italic">digital experiences</span> with clean code, where <span class="italic">creativity</span> meets functionality.</h1>
-        </div>
-    </section>
+  <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+  <div class="atmosphere" aria-hidden="true">
+    <span class="atmosphere__glow atmosphere__glow--lime"></span>
+    <span class="atmosphere__glow atmosphere__glow--blue"></span>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <h2>Featured Projects</h2>
-        <div class="projects-grid">
-            <a href="https://dharmik-chokhaliya.github.io/Narmada-Dairy/" class="project-card glass-card" style="text-decoration: none; color: inherit;" target="_blank">
-                <div class="project-card-header">🥛 Narmada Dairy Milk Manager</div>
-                <p>Milk delivery management system for customers, deliveries, payments, and daily operations</p>
-                <div class="project-tags">
-                    <span class="tag">React</span>
-                    <span class="tag">TypeScript</span>
-                    <span class="tag">Supabase</span>
-                    <span class="tag">CSS3</span>
-                </div>
+  <header class="site-header" id="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="#top" aria-label="Dharmik Chokhaliya, back to top">
+        <span class="brand__mark"><img src="logo.png" alt="" width="40" height="40"></span>
+        <span class="brand__name">Dharmik<span class="brand__dot">.</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a class="site-nav__link" href="#work" data-nav="work">Work</a>
+        <a class="site-nav__link" href="#about" data-nav="about">About</a>
+        <a class="site-nav__link" href="#experience" data-nav="experience">Experience</a>
+      </nav>
+
+      <a class="btn btn--ghost btn--sm site-header__cta magnetic" href="#contact">
+        Let's talk <span class="btn__arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+        <span class="sr-only">Open menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      <a href="#work" data-menu-link><span>01</span>Work</a>
+      <a href="#about" data-menu-link><span>02</span>About</a>
+      <a href="#experience" data-menu-link><span>03</span>Experience</a>
+      <a href="#contact" data-menu-link><span>04</span>Let's talk</a>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a href="mailto:Dharmikchokhaliya2@gmail.com">Dharmikchokhaliya2@gmail.com</a>
+      <span>Gujarat, India</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <p class="hero__kicker" data-hero="kicker">
+            <span class="status-dot" aria-hidden="true"></span>
+            Full-stack developer <span class="hero__sep">/</span> Gujarat, India
+          </p>
+
+          <h1 class="hero__title" data-hero="title">
+            <span class="line"><span>Dharmik</span></span>
+            <span class="line"><span>Chokhaliya<span class="hero__dot">.</span></span></span>
+          </h1>
+
+          <p class="hero__sub" data-hero="sub">
+            I build full-stack products, from real-time chat to 3D worlds. Currently a junior developer at Digiteq Solution.
+          </p>
+
+          <div class="hero__actions" data-hero="actions">
+            <a class="btn btn--primary magnetic" href="#work">
+              Explore projects <span class="btn__arrow" aria-hidden="true">↘</span>
             </a>
-            <a href="2048-game.html" class="project-card glass-card" style="text-decoration: none; color: inherit;">
-                <div class="project-card-header">🎮 2048 Game</div>
-                <p>Classic 2048 puzzle game with smooth animations and touch support</p>
-                <div class="project-tags">
-                    <span class="tag">JavaScript</span>
-                    <span class="tag">CSS3</span>
-                    <span class="tag">HTML5</span>
-                </div>
+            <a class="btn btn--text" href="#contact">
+              Let's talk <span class="btn__arrow" aria-hidden="true">↗</span>
             </a>
+          </div>
         </div>
+
+        <div class="hero__visual" data-hero="visual" aria-hidden="true">
+          <div class="orbit" id="hero-orbit">
+            <span class="orbit__ring orbit__ring--outer"></span>
+            <span class="orbit__ring orbit__ring--dashed"></span>
+            <svg class="orbit__text" viewBox="0 0 400 400" focusable="false">
+              <defs>
+                <path id="orbit-path" d="M200,200 m-158,0 a158,158 0 1,1 316,0 a158,158 0 1,1 -316,0"></path>
+              </defs>
+              <text>
+                <textPath href="#orbit-path">FULL-STACK DEVELOPER · DHARMIK CHOKHALIYA · BUILDING FOR THE WEB · </textPath>
+              </text>
+            </svg>
+            <div class="orbit__core">
+              <img src="logo.png" alt="" width="400" height="400">
+            </div>
+            <span class="orbit__satellite"></span>
+          </div>
+
+          <img class="hero__feather" src="peacock-feather.png" alt="" width="240" height="240">
+          <span class="hero__visual-label">Gujarat<br>India</span>
+        </div>
+      </div>
+
+      <div class="shell hero__foot">
+        <a class="scroll-cue" href="#about">
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+          Scroll to explore
+        </a>
+        <div class="hero__meta">
+          <span>05 selected builds</span>
+          <span>Since 2022</span>
+        </div>
+      </div>
     </section>
 
-    <!-- About/Info Section -->
-    <section id="about" class="about-new">
-        <div class="about-new-container">
-            <!-- Header -->
-            <div class="about-new-header">
-                <span class="about-label">About</span>
-                <h2 class="about-new-title">Something about <span class="highlight-bubble">myself</span><span class="pink-star">✦</span></h2>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>React</span><i></i><span>TypeScript</span><i></i><span>JavaScript</span><i></i><span>Supabase</span><i></i><span>Three.js</span><i></i><span>Firebase</span><i></i><span>UI engineering</span><i></i><span>Marketing</span><i></i>
+        <span>React</span><i></i><span>TypeScript</span><i></i><span>JavaScript</span><i></i><span>Supabase</span><i></i><span>Three.js</span><i></i><span>Firebase</span><i></i><span>UI engineering</span><i></i><span>Marketing</span><i></i>
+      </div>
+    </div>
+
+    <section class="intro section" id="about" aria-labelledby="intro-title">
+      <div class="shell">
+        <h2 class="intro__title" id="intro-title" data-reveal>
+          I build the interface, the data behind it, and the story that gets people to use it.
+        </h2>
+
+        <div class="intro__body">
+          <div class="intro__copy" data-reveal>
+            <p>
+              I'm Dharmik, a full-stack developer from Gujarat. I've been learning by shipping since 2022,
+              and I'm currently in my sixth semester of a computer engineering diploma while working at
+              Digiteq Solution.
+            </p>
+            <p>
+              I like work that touches the whole product: the interaction, the data model, and the way it
+              reaches people. That range is the part I'm building my career around.
+            </p>
+          </div>
+
+          <dl class="facts" data-reveal>
+            <div class="fact">
+              <dt>Currently</dt>
+              <dd>
+                <strong>Junior Software Developer &amp; Marketing</strong>
+                <span>Digiteq Solution <em>·</em> June 2026 - Present</span>
+              </dd>
             </div>
-
-            <!-- Bento Grid -->
-            <div class="about-bento-grid">
-                <!-- Code Terminal Card -->
-                <div class="bento-card terminal-card">
-                    <div class="terminal-header">
-                        <div class="terminal-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <span class="terminal-title">dharmik.js</span>
-                    </div>
-                    <div class="terminal-body">
-                        <div class="code-line"><span class="code-keyword">const</span> <span class="code-var">developer</span> = {</div>
-                        <div class="code-line indent"><span class="code-prop">name</span>: <span class="code-string">"Dharmik"</span>,</div>
-                        <div class="code-line indent"><span class="code-prop">role</span>: <span class="code-string">"Full-Stack Dev"</span>,</div>
-                        <div class="code-line indent"><span class="code-prop">passion</span>: <span class="code-string">"Building cool stuff"</span>,</div>
-                        <div class="code-line indent"><span class="code-prop">Tea</span>: <span class="code-bool">true</span></div>
-                        <div class="code-line">};</div>
-                        <div class="code-line"></div>
-                        <div class="code-line typing"><span class="code-comment">// Always learning...</span><span class="cursor">|</span></div>
-                    </div>
-                </div>
-
-                <!-- Skills Grid -->
-                <div class="bento-card skills-card">
-                    <div class="skills-grid">
-                        <div class="skill-item skill-html" style="--delay: 0s;">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>
-                            <span>HTML5</span>
-                        </div>
-                        <div class="skill-item skill-css" style="--delay: 0.1s;">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg>
-                            <span>CSS3</span>
-                        </div>
-                        <div class="skill-item skill-js" style="--delay: 0.2s;">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="skill-item skill-react" style="--delay: 0.3s;">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>
-                            <span>React</span>
-                        </div>
-                        <div class="skill-item skill-supabase" style="--delay: 0.4s;">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"/></svg>
-                            <span>Supabase</span>
-                        </div>
-                        <div class="skill-item skill-firebase" style="--delay: 0.5s;">
-                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.89 15.672L6.255.461A.542.542 0 0 1 7.27.288l2.543 4.771zm16.794 3.692l-2.25-14a.54.54 0 0 0-.919-.295L3.316 19.365l7.856 4.427a1.621 1.621 0 0 0 1.588 0zM14.3 7.147l-1.82-3.482a.542.542 0 0 0-.96 0L3.53 17.984z"/></svg>
-                            <span>Firebase</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Devotion Card -->
-                <div class="bento-card devotion-card">
-                    <p class="devotion-text">a small devotee of</p>
-                    <h3 class="devotion-title">" श्री कृष्ण "</h3>
-                    <div class="peacock-feather">
-                        <img src="peacock-feather.png" alt="Peacock Feather" class="feather-img">
-                    </div>
-                </div>
-
-                <!-- Experience Card -->
-                <div class="bento-card experience-card">
-                    <h3 class="experience-title">"The journey of learning and growing"</h3>
-                    <div class="experience-list">
-                        <div class="experience-item">
-                            <span class="Currently Studying">P P Savani University</span>
-                            <span class="exp-date">(2023 - Present)</span>
-                            <p class="exp-role">Diploma in Computer Engineering</p>
-                        </div>
-                        <div class="experience-item">
-                            <span class="exp-company">Self-Learning</span>
-                            <span class="exp-date">(2022 - Present)</span>
-                            <p class="exp-role">Full-Stack Web Development</p>
-                        </div>
-                        <div class="experience-item">
-                            <span class="exp-company">Open Source</span>
-                            <span class="exp-date">(2024 - Present)</span>
-                            <p class="exp-role">Contributor & Learner</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="fact">
+              <dt>Studying</dt>
+              <dd>
+                <strong>Diploma in Computer Engineering</strong>
+                <span>P P Savani University <em>·</em> 2024 - 2027</span>
+              </dd>
             </div>
+            <div class="fact">
+              <dt>Based in</dt>
+              <dd>
+                <strong>Gujarat, India</strong>
+                <span>Semester 6 <em>·</em> Graduating 2027</span>
+              </dd>
+            </div>
+          </dl>
         </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="contact-container">
-            <div class="contact-glow"></div>
-            <span class="section-tag">// LET'S CONNECT</span>
-            <h2 class="contact-title">Let's <span>Talk</span></h2>
-            <p class="contact-subtitle">Have a project in mind or want to collaborate?</p>
-            <div class="contact-cta">
-                <a href="contact.html" class="cta-button">
-                    <span class="btn-text">Get In Touch</span>
-                    <span class="btn-icon">→</span>
-                </a>
+    <section class="bento-section section" aria-labelledby="bento-title">
+      <div class="shell">
+        <h2 class="sr-only" id="bento-title">A little more about me</h2>
+
+        <div class="bento">
+          <article class="bento-card bento-card--statement" data-reveal>
+            <p class="bento-card__big">Code is the craft.<br>Shipping is the point.</p>
+            <span class="bento-card__foot">What I care about</span>
+          </article>
+
+          <article class="bento-card bento-card--current" data-reveal>
+            <span class="bento-card__label"><span class="status-dot" aria-hidden="true"></span> Currently</span>
+            <h3>Junior Software Developer <span>&amp;</span> Marketing</h3>
+            <p class="bento-card__place">Digiteq Solution</p>
+            <span class="bento-card__meta">June 2026 - Present</span>
+          </article>
+
+          <article class="bento-card bento-card--terminal" data-reveal>
+            <div class="terminal__bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>dharmik.js</em>
             </div>
+            <div class="terminal__body">
+              <p><span class="terminal__prompt">~</span> whoami</p>
+              <p class="terminal__out">Dharmik Chokhaliya</p>
+              <p><span class="terminal__prompt">~</span> focus</p>
+              <p class="terminal__out">full-stack products</p>
+              <p><span class="terminal__prompt">~</span> status</p>
+              <p class="terminal__out">semester 06 / 2027<span class="terminal__cursor" aria-hidden="true"></span></p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--education" data-reveal>
+            <span class="bento-card__label">Education</span>
+            <p class="bento-card__year">2024-27</p>
+            <h3>Diploma in Computer Engineering</h3>
+            <p class="bento-card__place">P P Savani University</p>
+            <span class="bento-card__meta">Semester 6 <em>·</em> Graduating 2027</span>
+          </article>
+
+          <article class="bento-card bento-card--devotion" data-reveal>
+            <img class="bento-card__feather" src="peacock-feather.png" alt="" width="180" height="180">
+            <span class="bento-card__label">a small devotee of</span>
+            <h3>श्री कृष्ण</h3>
+            <span class="bento-card__meta">Stillness, focus, gratitude</span>
+          </article>
         </div>
-        <div class="contact-orbs">
-            <div class="orb orb-1"></div>
-            <div class="orb orb-2"></div>
-            <div class="orb orb-3"></div>
-        </div>
+      </div>
     </section>
-    <script>
-        // Enhanced smooth scroll with custom easing
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const target = document.querySelector(targetId);
-                
-                if (target) {
-                    const navbarOffset = 100; // Account for fixed navbar
-                    const targetPosition = target.getBoundingClientRect().top + window.scrollY - navbarOffset;
-                    const startPosition = window.scrollY;
-                    const distance = targetPosition - startPosition;
-                    const duration = 1000; // ms
-                    let startTime = null;
 
-                    // Easing function - easeInOutCubic
-                    function easeInOutCubic(t) {
-                        return t < 0.5 
-                            ? 4 * t * t * t 
-                            : 1 - Math.pow(-2 * t + 2, 3) / 2;
-                    }
+    <section class="stack section" id="stack" aria-labelledby="stack-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 class="section-head__title" id="stack-title" data-reveal>The toolkit</h2>
+          <p class="section-head__copy" data-reveal>Tools I reach for, and the marketing side that helps the work find people.</p>
+        </div>
 
-                    function animation(currentTime) {
-                        if (startTime === null) startTime = currentTime;
-                        const timeElapsed = currentTime - startTime;
-                        const progress = Math.min(timeElapsed / duration, 1);
-                        const ease = easeInOutCubic(progress);
-                        
-                        window.scrollTo({
-                            top: startPosition + distance * ease,
-                            behavior: 'instant'
-                        });
-                        
-                        if (timeElapsed < duration) {
-                            requestAnimationFrame(animation);
-                        }
-                    }
-                    
-                    requestAnimationFrame(animation);
-                    
-                    // Add active state to navbar
-                    document.querySelectorAll('.nav-links a').forEach(link => {
-                        link.classList.remove('active');
-                    });
-                    this.classList.add('active');
-                }
-            });
-        });
+        <ul class="stack-list">
+          <li class="stack-row" data-reveal>
+            <span class="stack-row__num">01</span>
+            <span class="stack-row__key">Frontend</span>
+            <span class="stack-row__val">React <em>·</em> TypeScript <em>·</em> JavaScript <em>·</em> HTML <em>·</em> CSS</span>
+          </li>
+          <li class="stack-row" data-reveal>
+            <span class="stack-row__num">02</span>
+            <span class="stack-row__key">Data &amp; backend</span>
+            <span class="stack-row__val">Supabase <em>·</em> Firebase <em>·</em> REST APIs</span>
+          </li>
+          <li class="stack-row" data-reveal>
+            <span class="stack-row__num">03</span>
+            <span class="stack-row__key">Creative</span>
+            <span class="stack-row__val">Three.js <em>·</em> WebGL <em>·</em> GSAP <em>·</em> Motion</span>
+          </li>
+          <li class="stack-row" data-reveal>
+            <span class="stack-row__num">04</span>
+            <span class="stack-row__key">Growth</span>
+            <span class="stack-row__val">Marketing <em>·</em> Content <em>·</em> Social <em>·</em> Brand</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-        // Highlight active section on scroll
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section[id]');
-            const scrollY = window.scrollY;
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 150;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id');
-                
-                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                    document.querySelectorAll('.nav-links a').forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === '#' + sectionId) {
-                            link.classList.add('active');
-                        }
-                    });
-                }
-            });
-        });
-    </script>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="shell work__head">
+        <div class="work__head-copy">
+          <h2 class="work__title" id="work-title" data-reveal>Selected work</h2>
+          <p class="work__sub" data-reveal>A few things I've built, from experiments to products.</p>
+        </div>
+        <p class="work__count" aria-hidden="true">
+          <span>06</span><span class="work__count-total">Projects</span>
+        </p>
+      </div>
+
+      <div class="shell">
+        <div class="work__grid">
+          <article class="project">
+            <div class="project__media">
+              <div class="browser">
+                <div class="browser__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <em>dmsolutions.pages.dev</em>
+                </div>
+                <div class="browser__screen browser__screen--live">
+                  <img class="browser__poster" src="assets/img/projects/dms.webp" alt="" width="1440" height="900" loading="lazy">
+                  <iframe data-src="https://dmsolutions.pages.dev/" title="DMSolutions live preview" referrerpolicy="no-referrer"></iframe>
+                  <span class="project__badge" aria-hidden="true"><i aria-hidden="true"></i>Live</span>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__index">01</span>
+                <h3>DMSolutions</h3>
+                <a class="project__visit" href="https://dmsolutions.pages.dev/" target="_blank" rel="noopener">Open site <span class="project__arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <p>My digital studio: considered websites, web apps, dashboards, and custom software for small teams.</p>
+              <div class="tags">
+                <span>Web Design</span><span>Web Apps</span><span>Custom Software</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project__media">
+              <div class="browser">
+                <div class="browser__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <em>endless-rail.pages.dev</em>
+                </div>
+                <div class="browser__screen browser__screen--live">
+                  <img class="browser__poster" src="assets/img/projects/endless-rail-site.webp" alt="" width="1440" height="900" loading="lazy">
+                  <iframe data-src="https://endless-rail.pages.dev/" title="Endless Rail live preview" referrerpolicy="no-referrer"></iframe>
+                  <span class="project__badge" aria-hidden="true"><i aria-hidden="true"></i>Live</span>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__index">02</span>
+                <h3>Endless Rail</h3>
+                <a class="project__visit" href="https://endless-rail.pages.dev/" target="_blank" rel="noopener">Open site <span class="project__arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <p>An endless 3D railway you can drive: throttle, brakes, reverser, cruise control, and five camera views across a procedural landscape.</p>
+              <div class="tags">
+                <span>Three.js</span><span>WebGL</span><span>JavaScript</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project__media">
+              <div class="browser">
+                <div class="browser__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <em>globchat.pages.dev</em>
+                </div>
+                <div class="browser__screen browser__screen--live">
+                  <img class="browser__poster" src="assets/img/projects/globchat-site.webp" alt="" width="1440" height="900" loading="lazy">
+                  <iframe data-src="https://globchat.pages.dev/" title="GlobChat live preview" referrerpolicy="no-referrer"></iframe>
+                  <span class="project__badge" aria-hidden="true"><i aria-hidden="true"></i>Live</span>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__index">03</span>
+                <h3>GlobChat</h3>
+                <a class="project__visit" href="https://globchat.pages.dev/" target="_blank" rel="noopener">Open site <span class="project__arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <p>An ephemeral global chat room. One room, no history, no sign-up wall. Refresh the page and the conversation is gone.</p>
+              <div class="tags">
+                <span>Supabase Realtime</span><span>JavaScript</span><span>CSS</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project__media">
+              <div class="browser">
+                <div class="browser__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <em>narmada-dairy</em>
+                </div>
+                <div class="browser__screen">
+                  <img src="assets/img/projects/narmada.webp" alt="Narmada Dairy sign-in screen" width="1000" height="800" loading="lazy">
+                  <span class="project__badge project__badge--still" aria-hidden="true"><i aria-hidden="true"></i>Snapshot</span>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__index">04</span>
+                <h3>Narmada Dairy</h3>
+                <a class="project__visit" href="https://dharmik-chokhaliya.github.io/Narmada-Dairy/" target="_blank" rel="noopener">Open site <span class="project__arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <p>A milk delivery manager for customers, daily deliveries, payments, and the operations behind them.</p>
+              <div class="tags">
+                <span>React</span><span>TypeScript</span><span>Supabase</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project__media">
+              <div class="browser">
+                <div class="browser__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <em>auto-mart</em>
+                </div>
+                <div class="browser__screen browser__screen--live">
+                  <img class="browser__poster" src="assets/img/projects/automart-site.webp" alt="" width="1440" height="900" loading="lazy">
+                  <iframe data-src="https://dharmik-chokhaliya.github.io/Auto-Mart/" title="Auto-Mart live preview" referrerpolicy="no-referrer"></iframe>
+                  <span class="project__badge" aria-hidden="true"><i aria-hidden="true"></i>Live</span>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__index">05</span>
+                <h3>Auto-Mart</h3>
+                <a class="project__visit" href="https://dharmik-chokhaliya.github.io/Auto-Mart/" target="_blank" rel="noopener">Open site <span class="project__arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <p>A premium vehicle catalogue with inventory browsing, comparison, and a responsive dark storefront.</p>
+              <div class="tags">
+                <span>JavaScript</span><span>HTML5</span><span>CSS3</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project__media">
+              <div class="browser">
+                <div class="browser__bar" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <em>2048-game</em>
+                </div>
+                <div class="browser__screen browser__screen--live">
+                  <img class="browser__poster" src="assets/img/projects/2048-site.webp" alt="" width="1440" height="900" loading="lazy">
+                  <iframe data-src="2048-game.html" title="2048 live preview"></iframe>
+                  <span class="project__badge" aria-hidden="true"><i aria-hidden="true"></i>Live</span>
+                </div>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__top">
+                <span class="project__index">06</span>
+                <h3>2048</h3>
+                <a class="project__visit" href="2048-game.html" target="_blank" rel="noopener">Open site <span class="project__arrow" aria-hidden="true">↗</span></a>
+              </div>
+              <p>The classic puzzle rebuilt from scratch with smooth tile motion, undo, touch controls, and a local best score.</p>
+              <div class="tags">
+                <span>JavaScript</span><span>CSS3</span><span>HTML5</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="work__end">
+          <span class="work__end-label">Next up</span>
+          <p class="work__end-title">Your project could be here.</p>
+          <a class="btn btn--primary magnetic" href="#contact">
+            Let's talk <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience section" id="experience" aria-labelledby="experience-title">
+      <div class="shell experience__grid">
+        <aside class="experience__aside">
+          <h2 class="experience__title" id="experience-title" data-reveal>Experience</h2>
+          <p class="experience__sub" data-reveal>Work, study, and the years spent learning by building.</p>
+          <div class="experience__now" data-reveal>
+            <span class="status-dot" aria-hidden="true"></span>
+            Currently at Digiteq Solution
+          </div>
+        </aside>
+
+        <div class="timeline">
+          <div class="timeline__line" aria-hidden="true"><span class="timeline__fill" id="timeline-fill"></span></div>
+          <ol class="timeline__list">
+            <li class="timeline__item" data-timeline-item>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span class="timeline__date">June 2026 - Present</span>
+              <h3>Junior Software Developer <span>&amp;</span> Marketing</h3>
+              <p class="timeline__org">Digiteq Solution <em>·</em> Gujarat, India</p>
+              <p class="timeline__desc">
+                Developing web interfaces and supporting the content, campaigns, and outreach that put the
+                product in front of people. Two sides of the same job: make it work, then help it land.
+              </p>
+            </li>
+
+            <li class="timeline__item" data-timeline-item>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span class="timeline__date">2024 - 2027</span>
+              <h3>Diploma in Computer Engineering</h3>
+              <p class="timeline__org">P P Savani University <em>·</em> Gujarat, India</p>
+              <p class="timeline__desc">
+                Currently in semester 6. Coursework across programming, databases, and software engineering,
+                with most of the real learning happening in side projects.
+              </p>
+            </li>
+
+            <li class="timeline__item" data-timeline-item>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span class="timeline__date">2022 - Present</span>
+              <h3>Self-directed full-stack development</h3>
+              <p class="timeline__org">Learning by shipping</p>
+              <p class="timeline__desc">
+                Building with React, TypeScript, Supabase, and Three.js. More recently, a deeper interest in
+                interaction, motion, and 3D work that runs well in the browser.
+              </p>
+            </li>
+
+            <li class="timeline__item" data-timeline-item>
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <span class="timeline__date">2024 - Present</span>
+              <h3>Open source &amp; community</h3>
+              <p class="timeline__org">Reading code, contributing where I can</p>
+              <p class="timeline__desc">
+                Learning in public: following how other people structure products, asking better questions,
+                and contributing when there is something useful to add.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact__inner">
+        <div class="contact__main">
+          <h2 class="contact__title" id="contact-title" data-reveal>Let's <span>talk</span><span class="contact__dot">.</span></h2>
+          <p class="contact__sub" data-reveal>Have a project, a role, or an idea worth building? My inbox is open.</p>
+
+          <div class="contact__actions" data-reveal>
+            <a class="btn btn--primary btn--lg magnetic" href="mailto:Dharmikchokhaliya2@gmail.com">
+              Send an email <span class="btn__arrow" aria-hidden="true">↗</span>
+            </a>
+            <button class="copy-email" id="copy-email" type="button" data-email="Dharmikchokhaliya2@gmail.com">
+              <span class="copy-email__text">Dharmikchokhaliya2@gmail.com</span>
+              <span class="copy-email__label">Copy</span>
+            </button>
+            <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="contact__side" data-reveal>
+          <div class="contact__block">
+            <p class="contact__label">Elsewhere</p>
+            <a href="https://github.com/Dharmik-Chokhaliya" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://linkedin.com/in/dharmik-chokhaliya" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://instagram.com/dharmik_chokhaliya" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="contact__block">
+            <p class="contact__label">Based in</p>
+            <p>Gujarat, India</p>
+            <p class="contact__time"><span id="local-time">--:--:--</span> IST</p>
+          </div>
+        </div>
+      </div>
+
+      <span class="contact__watermark" aria-hidden="true">DK</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <a class="brand brand--footer" href="#top" aria-label="Dharmik Chokhaliya, back to top">
+        <span class="brand__mark"><img src="logo.png" alt="" width="40" height="40"></span>
+        <span class="brand__name">Dharmik<span class="brand__dot">.</span></span>
+      </a>
+      <p>© 2026 Dharmik Chokhaliya. Designed and built in Gujarat.</p>
+      <div class="site-footer__nav">
+        <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="assets/js/starfield.js" defer></script>
+  <script src="assets/js/portfolio.js" defer></script>
 </body>
 </html>
